@@ -37,6 +37,58 @@
     return el;
   }
 
+  // ---- Slot machine roll animation (번호 생성) ----
+  let slotRolling = false;
+
+  function makeSlotBall() {
+    const el = document.createElement('span');
+    el.className = 'ball slot-ball rolling';
+    const win = document.createElement('span');
+    win.className = 'slot-window';
+    const strip = document.createElement('span');
+    strip.className = 'slot-strip';
+    for (let i = 0; i < 40; i++) {
+      const cell = document.createElement('span');
+      cell.className = 'slot-cell';
+      cell.textContent = String(1 + Math.floor(Math.random() * 45));
+      strip.appendChild(cell);
+    }
+    win.appendChild(strip);
+    el.appendChild(win);
+    return el;
+  }
+
+  function lockSlotBall(el, n) {
+    const { bg, fg } = ballColor(n);
+    el.classList.remove('rolling');
+    el.classList.add('locking');
+    el.style.background = bg;
+    el.style.color = fg;
+    const win = el.querySelector('.slot-window');
+    if (win) win.remove();
+    el.textContent = String(n);
+    setTimeout(() => el.classList.remove('locking'), 400);
+  }
+
+  // Draw 6 slot balls and roll them; each locks left-to-right revealing numbers.
+  function rollSlotBalls(numbers) {
+    genBalls.innerHTML = '';
+    const balls = numbers.map(() => {
+      const b = makeSlotBall();
+      genBalls.appendChild(b);
+      return b;
+    });
+    balls.forEach((b, i) => {
+      const delay = 900 + i * 280 + Math.random() * 200;
+      setTimeout(() => lockSlotBall(b, numbers[i]), delay);
+    });
+    setTimeout(() => {
+      slotRolling = false;
+      btnRegenerate.disabled = false;
+      btnSaveGen.disabled = false;
+    }, 900 + 5 * 280 + 500);
+  }
+
   function renderBalls(container, numbers, opts) {
     opts = opts || {};
     container.innerHTML = '';
@@ -117,9 +169,11 @@
 
   function doGenerate() {
     currentGen = generateSet();
-    renderBalls(genBalls, currentGen);
-    btnRegenerate.disabled = false;
-    btnSaveGen.disabled = false;
+    if (slotRolling) return;
+    btnRegenerate.disabled = true;
+    btnSaveGen.disabled = true;
+    slotRolling = true;
+    rollSlotBalls(currentGen);
   }
 
   btnGenerate.addEventListener('click', doGenerate);
