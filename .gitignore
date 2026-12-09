@@ -1,0 +1,12 @@
+# 의존성
+node_modules/
+
+# electron-builder 산출물
+dist/
+
+# 로그
+*.log
+npm-debug.log*
+
+# macOS
+.DS_Store

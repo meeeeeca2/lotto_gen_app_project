@@ -1,0 +1,33 @@
+{
+  "name": "lotto-keeper",
+  "version": "1.0.0",
+  "description": "Korean Lotto 6/45 number generator and keeper — offline macOS desktop app.",
+  "main": "main.js",
+  "author": "Lotto Keeper",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.lottokeeper.app",
+    "productName": "Lotto Keeper",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "node_modules/canvas-confetti/dist/**/*"
+    ],
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.entertainment"
+    }
+  }
+}
