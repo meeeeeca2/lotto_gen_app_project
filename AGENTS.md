@@ -12,6 +12,7 @@
 ## 저장소 구조
 
 ```
+로또 키퍼 실행.command 개발용 임시 실행 파일 — 더블클릭으로 실행 (미설치 시 npm install 후 실행)
 package.json        Electron 32 + electron-builder (mac DMG). 스크립트: start / dist
 main.js             Electron 메인 프로세스 — 창 생성, JSON 스토어 입출력, IPC 핸들러 3개
 preload.js          contextBridge — window.api (loadStore / saveStore / fetchOnline)
@@ -74,25 +75,10 @@ renderer/
 ## 실행 / 빌드
 
 ```sh
+# 개발 실행 (둘 중 하나)
+npm start                    # electron . 으로 개발 실행
+./로또 키퍼 실행.command      # 더블클릭용 임시 실행 파일 (미설치 시 npm install 후 실행)
+
 npm install          # 의존성 설치 (이미 설치된 상태일 수 있음)
-npm start            # electron . 으로 개발 실행
 npm run dist         # electron-builder로 macOS DMG 빌드
 ```
-
-패키징에 포함되는 파일은 `package.json`의 `build.files` 목록과 일치해야 한다:
-`main.js`, `preload.js`, `renderer/**/*`, `node_modules/canvas-confetti/dist/**/*`.
-루트에 새 파일을 추가하고 앱에 포함해야 한다면 이 목록도 수정할 것.
-
-## 작업 관례
-
-- UI 문구는 한국어다. 새 화면/메시지/오류 텍스트도 한국어로 작성한다.
-- 코드 주석은 영어, 커밋 메시지는 한국어 또는 영어 모두 허용.
-- 번호 입력 UI 관례: 자동 포커스 이동, 붙여넣기 시 6개 분배, 중복/범위 검증 후 정렬 보관.
-- 새 도메인 로직을 추가할 때는 가능한 한 `lotto.js`(순수)에 두고 `renderer.js`는 호출만 한다.
-- confetti 중복 축하 방지를 위한 시그니처 로직(`renderer.js` 내)을 만질 땐 주의할 것.
-
-## 알려진 상태 / 미완
-
-- `git` 저장소, README, 테스트, 린터가 없다. 회귀 보호 수단이 없으므로
-  `lotto.js` 수정 후에는 수동 검증 또는 테스트 추가를 권장한다.
-- `node_modules/`, `package-lock.json`은 존재하는 상태.
