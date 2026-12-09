@@ -550,42 +550,58 @@ body {
 
 /* ---------- Slot machine roll animation (번호 생성) ---------- */
 
+/* ---------- Slot machine (번호 생성 원통 드럼) ---------- */
 .slot-ball {
   position: relative;
   overflow: hidden;
-}
-
-.slot-window {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  perspective: 130px;
 }
 
 .slot-strip {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  display: block;
 }
 
+.slot-ball.rolling .slot-strip {
+  animation: slot-spin 1.2s linear infinite;
+}
+
+@keyframes slot-spin {
+  from { transform: rotateX(0deg); }
+  to   { transform: rotateX(-360deg); }
+}
+
+/* 각 셀을 볼 중심축 기준 원통 표면에 배치 */
 .slot-cell {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  margin-top: -0.5em;
   height: 1em;
   line-height: 1em;
   font-size: inherit;
   font-weight: inherit;
+  text-align: center;
+  backface-visibility: hidden;
+  transform-origin: center center;
 }
 
-.slot-ball.rolling .slot-strip {
-  animation: slot-spin 0.12s linear infinite;
+/* 볼 원형 음영 (회전 중에도 원통 느낌 유지) */
+.slot-ball::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.10) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.14) 100%);
 }
 
-@keyframes slot-spin {
-  from { transform: translateY(0); }
-  to   { transform: translateY(-1em); }
-}
-
+/* 확정 시 오버슛 */
 .slot-ball.locking {
   animation: slot-lock 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
 }

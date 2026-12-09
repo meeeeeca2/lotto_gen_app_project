@@ -47,10 +47,14 @@
     win.className = 'slot-window';
     const strip = document.createElement('span');
     strip.className = 'slot-strip';
-    for (let i = 0; i < 40; i++) {
+    const cells = 20;
+    for (let i = 0; i < cells; i++) {
       const cell = document.createElement('span');
       cell.className = 'slot-cell';
       cell.textContent = String(1 + Math.floor(Math.random() * 45));
+      // 볼 중심을 축으로 원통 표면에 배치: 각 셀을 i*(360/cells)도 회전 후 반지름만큼 밀어냄
+      const angle = (360 / cells) * i;
+      cell.style.transform = 'rotateX(' + angle + 'deg) translateZ(23px)';
       strip.appendChild(cell);
     }
     win.appendChild(strip);
